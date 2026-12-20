@@ -1,0 +1,11 @@
+langchain
+langchain-community
+langchain-core
+langchain-openai
+langchain-google-genai
+langchainhub
+tavily-python
+requests
+python-dotenv
+streamlit
+certifi
