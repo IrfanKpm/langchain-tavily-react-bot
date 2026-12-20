@@ -1,10 +1,11 @@
 langchain
 langchain-community
+langchain-classic
 langchain-core
 langchain-openai
 langchain-google-genai
 langchainhub
-tavily-python
+langchain-tavily
 requests
 python-dotenv
 streamlit
