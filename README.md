@@ -2,6 +2,8 @@
 
 A simple AI-powered agent built using **LangChain**, **Google Gemini**, and **Tavily Search**. It uses the **ReAct (Reasoning and Acting)** agent pattern to answer user queries by searching the web and fetching weather information through custom tools.
 
+The agent logic lives in a single module (`agent.py`) that is shared by both the Streamlit UI and the terminal interface, so there is no duplicated code.
+
 ---
 
 ## ✨ Features
@@ -12,6 +14,7 @@ A simple AI-powered agent built using **LangChain**, **Google Gemini**, and **Ta
 - 🤖 Integrates Google Gemini for intelligent AI-powered responses.
 - 💬 Provides a simple and interactive chat interface using Streamlit.
 - 💻 Supports both Streamlit UI and terminal-based execution.
+- ♻️ Shared agent module: one implementation, reused by both interfaces.
 
 ---
 
@@ -25,6 +28,31 @@ A simple AI-powered agent built using **LangChain**, **Google Gemini**, and **Ta
 | 🔍 Search | Tavily Search API |
 | 🌦️ Weather | WeatherStack API |
 | 🎨 Frontend | Streamlit |
+
+---
+
+## 🏗️ Architecture
+
+```text
+        ┌──────────────┐      ┌──────────────┐
+        │   app.py     │      │   main.py    │
+        │ (Streamlit)  │      │  (Terminal)  │
+        └──────┬───────┘      └──────┬───────┘
+               │                     │
+               └──────────┬──────────┘
+                          ▼
+                  ┌───────────────┐
+                  │   agent.py    │
+                  │ ReAct agent + │
+                  │ tools + LLM   │
+                  └───────┬───────┘
+                          │
+            ┌─────────────┼─────────────┐
+            ▼             ▼             ▼
+        Gemini API    Tavily API   WeatherStack API
+```
+
+`agent.py` defines the LLM, the tools (Tavily search and weather), and the ReAct agent. Both `app.py` and `main.py` simply import and call it.
 
 ---
 
@@ -120,8 +148,9 @@ python main.py
 ```text
 langchain-tavily-react-bot/
 │
-├── app.py              # Streamlit application
-├── main.py             # Terminal-based application
+├── agent.py            # Shared ReAct agent (LLM, tools, agent setup)
+├── app.py              # Streamlit UI (calls agent.py)
+├── main.py             # Terminal interface (calls agent.py)
 ├── requirements.txt    # Project dependencies
 ├── .env.example        # Example environment variables
 ├── .env                # Actual API keys (not committed)
